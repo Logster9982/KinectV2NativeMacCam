@@ -1,0 +1,14 @@
+# macOS & Xcode user/build files
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+
+# These must be built locally due to licensing and distribution reasons
+ThirdParty/
