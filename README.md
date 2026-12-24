@@ -16,7 +16,8 @@ This repository adds your Kinect V2 to your Apple Silicon/Intel (arm/x86) Mac co
 [Camera Application (OBS, Facetime, etc.)]
 ```
 
-Video here
+[THATSWHATV2ISFOR.webm](https://github.com/user-attachments/assets/ae90200e-e02a-434c-bd95-19e6ac66b883)
+
 
 # Install
 
