@@ -47,9 +47,9 @@ Sadly it doesn't, the KinectV2 at a hardware level uses mJPEG for it's video fra
 
 The App uses Metal and libjpeg-turbo to run the application. Videotoolbox jpeg isn't used as the current version in libfreenect2 crashes on apple silicon.
 
-## Whats the minimum MacOS Version for this?
+## Whats the minimum MacOS Version?
 
-It is 15.0 Sequoia on Apple Silicon only. Intel Macs will be supported soon alongside 14.0, I promise. In the meantime, any Intel Mac on MacOS 15 can use Xcode 26 to compile a version of KinectV2MacWebCam for MacOS 14 and up.
+It is 15.0 Sequoia on Apple Silicon only for the release executable (DMG). Intel Macs will be supported soon alongside 14.0, I promise. In the meantime, any Intel Mac on MacOS 15 can use Xcode 26 to compile a version of KinectV2MacWebCam for MacOS 14 and up.
 
 ## Could earlier MacOS versions be supported?
 
