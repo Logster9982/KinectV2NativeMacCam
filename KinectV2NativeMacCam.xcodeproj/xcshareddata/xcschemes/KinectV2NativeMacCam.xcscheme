@@ -11,7 +11,7 @@
             ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
             <ActionContent
                title = "Run Script"
-               scriptText = "# Type a script or drag a script file from your workspace to insert its path.&#10;rm -rf &quot;/Applications/${FULL_PRODUCT_NAME}&quot;&#10;ditto &quot;${BUILT_PRODUCTS_DIR}/${FULL_PRODUCT_NAME}&quot; &quot;/Applications/${FULL_PRODUCT_NAME}&quot;&#10;">
+               scriptText = "# Type a script or drag a script file from your workspace to insert its path.&#10;if [ &quot;${CI:-}&quot; = &quot;TRUE&quot; ] || [ -n &quot;${CI_XCODE_CLOUD:-}&quot; ] || [ ! -w &quot;/Applications&quot; ]; then&#10;  echo &quot;Skipping local /Applications install in CI.&quot;&#10;  exit 0&#10;fi&#10;&#10;rm -rf &quot;/Applications/${FULL_PRODUCT_NAME}&quot;&#10;ditto &quot;${BUILT_PRODUCTS_DIR}/${FULL_PRODUCT_NAME}&quot; &quot;/Applications/${FULL_PRODUCT_NAME}&quot;&#10;">
                <EnvironmentBuildable>
                   <BuildableReference
                      BuildableIdentifier = "primary"
