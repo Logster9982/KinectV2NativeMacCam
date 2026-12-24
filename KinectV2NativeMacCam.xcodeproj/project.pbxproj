@@ -33,6 +33,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		A665460030DDBC06006F173A /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 12;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A67C4D4230DC728200B6BC75 /* Embed Libraries */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -183,6 +192,7 @@
 				A67C4D0A30DC619000B6BC75 /* Resources */,
 				A67C4D4230DC728200B6BC75 /* Embed Libraries */,
 				A67C4D5C30DCBB7D00B6BC75 /* Embed System Extensions */,
+				A665460030DDBC06006F173A /* CopyFiles */,
 			);
 			buildRules = (
 			);
@@ -448,7 +458,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/ThirdParty/include\"";
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/ThirdParty/include";
 				INFOPLIST_FILE = KinectV2NativeMacCam/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "KinectV2 MacOS Bridge";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -462,7 +472,7 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(PROJECT_DIR)/ThirdParty/lib\"",
+					"$(PROJECT_DIR)/ThirdParty/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 2.0;
@@ -508,7 +518,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/ThirdParty/include\"";
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/ThirdParty/include";
 				INFOPLIST_FILE = KinectV2NativeMacCam/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "KinectV2 MacOS Bridge";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -522,7 +532,7 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(PROJECT_DIR)/ThirdParty/lib\"",
+					"$(PROJECT_DIR)/ThirdParty/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 2.0;

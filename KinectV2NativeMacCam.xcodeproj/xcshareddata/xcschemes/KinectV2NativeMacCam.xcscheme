@@ -60,6 +60,7 @@
       allowLocationSimulation = "YES">
       <PathRunnable
          runnableDebuggingMode = "0"
+         BundleIdentifier = "L998.KinectV2NativeMacCam"
          FilePath = "/Applications/KinectV2NativeMacCam.app">
       </PathRunnable>
       <MacroExpansion>
