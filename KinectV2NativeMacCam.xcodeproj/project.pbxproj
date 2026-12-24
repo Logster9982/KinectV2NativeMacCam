@@ -454,7 +454,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "The KinectV2NativeMacCam needs camera permissions to add the Kinect camera to the list of native MacOS UVC/Camera devices.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "KinectV2NativeMacCam is bound by the Apache2 license and does not distribute libfreenect2 nor libusb.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "KinectV2NativeMacCam is bound by the Apache2 license and uses the work of libfreenect2, libfreenect2-metal and libusb.";
 				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "The KinectV2NativeMacCam needs to install a System Extension to bridge your Kinect to the native MacOS Camera System.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -464,7 +464,7 @@
 					"$(inherited)",
 					"\"$(PROJECT_DIR)/ThirdParty/lib\"",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 2.0;
 				NEW_SETTING = "";
 				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam;
@@ -514,7 +514,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "The KinectV2NativeMacCam needs camera permissions to add the Kinect camera to the list of native MacOS UVC/Camera devices.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "KinectV2NativeMacCam is bound by the Apache2 license and does not distribute libfreenect2 nor libusb.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "KinectV2NativeMacCam is bound by the Apache2 license and uses the work of libfreenect2, libfreenect2-metal and libusb.";
 				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "The KinectV2NativeMacCam needs to install a System Extension to bridge your Kinect to the native MacOS Camera System.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -524,7 +524,7 @@
 					"$(inherited)",
 					"\"$(PROJECT_DIR)/ThirdParty/lib\"",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 2.0;
 				NEW_SETTING = "";
 				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam;
@@ -570,7 +570,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam.KinectV2CamExtension;
 				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
@@ -614,7 +614,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam.KinectV2CamExtension;
 				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
