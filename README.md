@@ -35,13 +35,14 @@ Just drag the application away and the system extension will automatically be re
 ## Why use the KinectV2?
 
 The KinectV2 has a very wide angle 1080p 30fps camera that exceeds the quality and FOV of other cameras such as the logitech c920. Used KinectV2's frequently go for 20 dollars online, and they can either use a 20 dollar adapter or be modded for dirt cheap to support PC's without hassle. This gives access to a 1080p 110º FOV camera at the lowest price point, and I genuinely think it looks better than regular webcams too.
+
 ## Does this support the Kinect V1 (Xbox 360)?
 
-Sadly not, and supported won't be added as the two devices have next to nothing in common under the hood. A 360 Kinect only has a 480p stream that gets beaten by the last decade of webcams, so I have no will to make a project for it.
+No, and it won't be supported becausethe two devices have next to nothing in common under the hood. A 360 Kinect only has a 480p stream that gets beaten by the last decade of webcams, so I have no will to make a seperate project for it.
 
 ## Does this support uncompressed frames?
 
-Sadly it doesn't, the KinectV2 at a hardware level uses mJPEG for it's video frames. Despite using USB 3, it can't output uncompressed frames or use another compression system like YUY2 without rewriting the firmware. This project only takes the RGB frames outputted.
+Sadly it doesn't, the KinectV2 at a hardware level uses mJPEG for it's video frames. Despite using USB 3, it can't output uncompressed frames or use another compression system like YUY2 without rewriting the Kinect firmware. This project only takes the RGB frames outputted.
 
 ## What hardware acceleration is used
 
