@@ -12,3 +12,9 @@ xcuserdata/
 
 # These must be built locally due to licensing and distribution reasons
 ThirdParty/
+
+# Xcode user-specific state
+xcuserdata/
+*.xcuserdatad/
+*.xcuserstate
+.DS_Store
