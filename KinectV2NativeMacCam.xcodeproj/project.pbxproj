@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A6463D6A30DCE6E600D82401 /* CoreMediaIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6463D6930DCE6E600D82401 /* CoreMediaIO.framework */; };
 		A67C4D2630DC624700B6BC75 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A67C4D2530DC624700B6BC75 /* AVFoundation.framework */; };
 		A67C4D2830DC624F00B6BC75 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A67C4D2730DC624F00B6BC75 /* CoreMedia.framework */; };
 		A67C4D2A30DC625700B6BC75 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A67C4D2930DC625700B6BC75 /* CoreVideo.framework */; };
@@ -18,7 +19,18 @@
 		A67C4D4630DC728200B6BC75 /* libusb-1.0.0.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = A67C4D4330DC728200B6BC75 /* libusb-1.0.0.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		A67C4D4730DC728200B6BC75 /* libturbojpeg.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = A67C4D4430DC728200B6BC75 /* libturbojpeg.0.dylib */; };
 		A67C4D4830DC728200B6BC75 /* libturbojpeg.0.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = A67C4D4430DC728200B6BC75 /* libturbojpeg.0.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		A67C4D5730DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = A67C4D4D30DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A67775FC30DCD14700C8E19E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A67C4D0430DC619000B6BC75 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A67C4D4C30DCBB7D00B6BC75;
+			remoteInfo = KinectV2CamExtension;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		A67C4D4230DC728200B6BC75 /* Embed Libraries */ = {
@@ -34,9 +46,21 @@
 			name = "Embed Libraries";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A67C4D5C30DCBB7D00B6BC75 /* Embed System Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(SYSTEM_EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				A67C4D5730DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension in Embed System Extensions */,
+			);
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A6463D6930DCE6E600D82401 /* CoreMediaIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMediaIO.framework; path = System/Library/Frameworks/CoreMediaIO.framework; sourceTree = SDKROOT; };
 		A67C4D0C30DC619000B6BC75 /* KinectV2NativeMacCam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KinectV2NativeMacCam.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A67C4D2530DC624700B6BC75 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		A67C4D2730DC624F00B6BC75 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
@@ -46,15 +70,23 @@
 		A67C4D3D30DC727100B6BC75 /* libfreenect2.0.4.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libfreenect2.0.4.dylib; path = ThirdParty/lib/libfreenect2.0.4.dylib; sourceTree = "<group>"; };
 		A67C4D4330DC728200B6BC75 /* libusb-1.0.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libusb-1.0.0.dylib"; path = "ThirdParty/lib/libusb-1.0.0.dylib"; sourceTree = "<group>"; };
 		A67C4D4430DC728200B6BC75 /* libturbojpeg.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libturbojpeg.0.dylib; path = ThirdParty/lib/libturbojpeg.0.dylib; sourceTree = "<group>"; };
+		A67C4D4D30DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		A67C4D3930DC678000B6BC75 /* Exceptions for "KinectV2NativeMacCam" folder in "KinectV2NativeMacCam" target */ = {
+		A6463D6C30DCE9E700D82401 /* Exceptions for "KinectV2NativeMacCam" folder in "KinectV2NativeMacCam" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				KinectBridge.h,
+				Info.plist,
 			);
 			target = A67C4D0B30DC619000B6BC75 /* KinectV2NativeMacCam */;
+		};
+		A67C4D5B30DCBB7D00B6BC75 /* Exceptions for "KinectV2CamExtension" folder in "KinectV2CamExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A67C4D4C30DCBB7D00B6BC75 /* KinectV2CamExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -62,9 +94,17 @@
 		A67C4D0E30DC619000B6BC75 /* KinectV2NativeMacCam */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				A67C4D3930DC678000B6BC75 /* Exceptions for "KinectV2NativeMacCam" folder in "KinectV2NativeMacCam" target */,
+				A6463D6C30DCE9E700D82401 /* Exceptions for "KinectV2NativeMacCam" folder in "KinectV2NativeMacCam" target */,
 			);
 			path = KinectV2NativeMacCam;
+			sourceTree = "<group>";
+		};
+		A67C4D4E30DCBB7D00B6BC75 /* KinectV2CamExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A67C4D5B30DCBB7D00B6BC75 /* Exceptions for "KinectV2CamExtension" folder in "KinectV2CamExtension" target */,
+			);
+			path = KinectV2CamExtension;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -81,7 +121,15 @@
 				A67C4D2830DC624F00B6BC75 /* CoreMedia.framework in Frameworks */,
 				A67C4D4730DC728200B6BC75 /* libturbojpeg.0.dylib in Frameworks */,
 				A67C4D2A30DC625700B6BC75 /* CoreVideo.framework in Frameworks */,
+				A6463D6A30DCE6E600D82401 /* CoreMediaIO.framework in Frameworks */,
 				A67C4D4030DC728200B6BC75 /* libfreenect2.0.4.dylib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A67C4D4A30DCBB7D00B6BC75 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,6 +140,7 @@
 			isa = PBXGroup;
 			children = (
 				A67C4D0E30DC619000B6BC75 /* KinectV2NativeMacCam */,
+				A67C4D4E30DCBB7D00B6BC75 /* KinectV2CamExtension */,
 				A67C4D1A30DC61F200B6BC75 /* Frameworks */,
 				A67C4D0D30DC619000B6BC75 /* Products */,
 			);
@@ -101,6 +150,7 @@
 			isa = PBXGroup;
 			children = (
 				A67C4D0C30DC619000B6BC75 /* KinectV2NativeMacCam.app */,
+				A67C4D4D30DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -108,6 +158,7 @@
 		A67C4D1A30DC61F200B6BC75 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				A6463D6930DCE6E600D82401 /* CoreMediaIO.framework */,
 				A67C4D4430DC728200B6BC75 /* libturbojpeg.0.dylib */,
 				A67C4D4330DC728200B6BC75 /* libusb-1.0.0.dylib */,
 				A67C4D3D30DC727100B6BC75 /* libfreenect2.0.4.dylib */,
@@ -131,10 +182,12 @@
 				A67C4D0930DC619000B6BC75 /* Frameworks */,
 				A67C4D0A30DC619000B6BC75 /* Resources */,
 				A67C4D4230DC728200B6BC75 /* Embed Libraries */,
+				A67C4D5C30DCBB7D00B6BC75 /* Embed System Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A67775FD30DCD14700C8E19E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A67C4D0E30DC619000B6BC75 /* KinectV2NativeMacCam */,
@@ -145,6 +198,28 @@
 			productName = KinectV2NativeMacCam;
 			productReference = A67C4D0C30DC619000B6BC75 /* KinectV2NativeMacCam.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A67C4D4C30DCBB7D00B6BC75 /* KinectV2CamExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A67C4D5830DCBB7D00B6BC75 /* Build configuration list for PBXNativeTarget "KinectV2CamExtension" */;
+			buildPhases = (
+				A67C4D4930DCBB7D00B6BC75 /* Sources */,
+				A67C4D4A30DCBB7D00B6BC75 /* Frameworks */,
+				A67C4D4B30DCBB7D00B6BC75 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A67C4D4E30DCBB7D00B6BC75 /* KinectV2CamExtension */,
+			);
+			name = KinectV2CamExtension;
+			packageProductDependencies = (
+			);
+			productName = KinectV2CamExtension;
+			productReference = A67C4D4D30DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension */;
+			productType = "com.apple.product-type.system-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -159,6 +234,9 @@
 					A67C4D0B30DC619000B6BC75 = {
 						CreatedOnToolsVersion = 26.3;
 						LastSwiftMigration = 2630;
+					};
+					A67C4D4C30DCBB7D00B6BC75 = {
+						CreatedOnToolsVersion = 26.3;
 					};
 				};
 			};
@@ -177,12 +255,20 @@
 			projectRoot = "";
 			targets = (
 				A67C4D0B30DC619000B6BC75 /* KinectV2NativeMacCam */,
+				A67C4D4C30DCBB7D00B6BC75 /* KinectV2CamExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A67C4D0A30DC619000B6BC75 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A67C4D4B30DCBB7D00B6BC75 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -199,7 +285,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A67C4D4930DCBB7D00B6BC75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A67775FD30DCD14700C8E19E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A67C4D4C30DCBB7D00B6BC75 /* KinectV2CamExtension */;
+			targetProxy = A67775FC30DCD14700C8E19E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A67C4D1530DC619200B6BC75 /* Debug */ = {
@@ -327,9 +428,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = KinectV2NativeMacCam/KinectV2NativeMacCamDebug.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 4G3Y5QSLS2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
@@ -337,7 +441,7 @@
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = YES;
 				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
@@ -345,7 +449,13 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/ThirdParty/include\"";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_FILE = KinectV2NativeMacCam/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "KinectV2 MacOS Bridge";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "The KinectV2NativeMacCam needs camera permissions to add the Kinect camera to the list of native MacOS UVC/Camera devices.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "KinectV2NativeMacCam is bound by the Apache2 license and does not distribute libfreenect2 nor libusb.";
+				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "The KinectV2NativeMacCam needs to install a System Extension to bridge your Kinect to the native MacOS Camera System.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -354,7 +464,8 @@
 					"$(inherited)",
 					"\"$(PROJECT_DIR)/ThirdParty/lib\"",
 				);
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MARKETING_VERSION = 2.0;
 				NEW_SETTING = "";
 				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -377,9 +488,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = KinectV2NativeMacCam/KinectV2NativeMacCam.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 4G3Y5QSLS2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
@@ -387,7 +501,7 @@
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = YES;
 				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
@@ -395,7 +509,13 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/ThirdParty/include\"";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_FILE = KinectV2NativeMacCam/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "KinectV2 MacOS Bridge";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "The KinectV2NativeMacCam needs camera permissions to add the Kinect camera to the list of native MacOS UVC/Camera devices.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "KinectV2NativeMacCam is bound by the Apache2 license and does not distribute libfreenect2 nor libusb.";
+				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "The KinectV2NativeMacCam needs to install a System Extension to bridge your Kinect to the native MacOS Camera System.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -404,7 +524,8 @@
 					"$(inherited)",
 					"\"$(PROJECT_DIR)/ThirdParty/lib\"",
 				);
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MARKETING_VERSION = 2.0;
 				NEW_SETTING = "";
 				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -414,6 +535,94 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "KinectV2NativeMacCam/KinectV2NativeMacCam-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A67C4D5930DCBB7D00B6BC75 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KinectV2CamExtension/KinectV2CamExtension.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 4G3Y5QSLS2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KinectV2CamExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KinectV2CamExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSSystemExtensionUsageDescription = SYSTEM_EXTENSION_USAGE_DESCRIPTION;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam.KinectV2CamExtension;
+				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A67C4D5A30DCBB7D00B6BC75 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KinectV2CamExtension/KinectV2CamExtension.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 4G3Y5QSLS2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KinectV2CamExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KinectV2CamExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSSystemExtensionUsageDescription = SYSTEM_EXTENSION_USAGE_DESCRIPTION;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = L998.KinectV2NativeMacCam.KinectV2CamExtension;
+				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -436,6 +645,15 @@
 			buildConfigurations = (
 				A67C4D1830DC619200B6BC75 /* Debug */,
 				A67C4D1930DC619200B6BC75 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A67C4D5830DCBB7D00B6BC75 /* Build configuration list for PBXNativeTarget "KinectV2CamExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A67C4D5930DCBB7D00B6BC75 /* Debug */,
+				A67C4D5A30DCBB7D00B6BC75 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -136,22 +136,24 @@
     libfreenect2::FrameMap frames;
 
     while (_running.load()) {
-        // 1000 ms timeout ensures stop() returns cleanly without deadlocking
-        if (!_listener->waitForNewFrame(frames, 1000)) {
-            continue;
-        }
-
-        @autoreleasepool {
-            libfreenect2::Frame *rgb = frames[libfreenect2::Frame::Color];
-            if (rgb && rgb->data && self.onColorFrame) {
-                CVPixelBufferRef pixelBuffer = [self createPixelBufferFromColorFrame:rgb];
-                if (pixelBuffer) {
-                    self.onColorFrame(pixelBuffer);
-                    CVPixelBufferRelease(pixelBuffer);
+        libfreenect2::FrameMap frames;
+            // Use a 100 ms timeout instead of the default 10,000 ms
+            if (!_listener->waitForNewFrame(frames, 100)) {
+                continue;
+            }
+        if (_running.load()) {
+            
+            @autoreleasepool {
+                libfreenect2::Frame *rgb = frames[libfreenect2::Frame::Color];
+                if (rgb && rgb->data && self.onColorFrame) {
+                    CVPixelBufferRef pixelBuffer = [self createPixelBufferFromColorFrame:rgb];
+                    if (pixelBuffer) {
+                        self.onColorFrame(pixelBuffer);
+                        CVPixelBufferRelease(pixelBuffer);
+                    }
                 }
             }
         }
-
         _listener->release(frames);
     }
 }
@@ -196,13 +198,28 @@
 }
 
 - (void)stop {
-    if (!_running.exchange(false)) return;
+    // 1. Signal the capture loop first while frames are still arriving
+    _running.store(false);
 
+    // 2. Join the capture thread before stopping the USB device
     if (_captureThread.joinable()) {
         _captureThread.join();
     }
-    [self cleanupDevice];
+
+    // 3. Now tear down libfreenect2 / libusb cleanly
+    if (_device != nullptr) {
+        _device->stop();
+        _device->close();
+        delete _device;
+        _device = nullptr;
+    }
+
+    if (_listener != nullptr) {
+        delete _listener;
+        _listener = nullptr;
+    }
 }
+
 
 - (void)cleanupDevice {
     if (_device) {

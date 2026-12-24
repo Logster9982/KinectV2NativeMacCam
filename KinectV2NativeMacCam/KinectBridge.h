@@ -12,6 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 typedef void (^KinectFrameHandler)(CVPixelBufferRef pixelBuffer);
 
+NS_SWIFT_SENDABLE
 @interface KinectBridge : NSObject
 
 @property (nonatomic, copy, nullable) KinectFrameHandler onColorFrame;
