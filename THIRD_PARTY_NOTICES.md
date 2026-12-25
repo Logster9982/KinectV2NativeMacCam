@@ -22,11 +22,30 @@ Apache License can be seen at [`LICENSE`](LICENSE)
 
 Apache License can be seen at [`LICENSE`](LICENSE)
 
-___
-## 3. libusb
+---
+
+## 3. json (JSON for Modern C++)
+- Website: https://github.com/nlohmann/json
+- License: MIT License (bundled via libfreenect2-metal).
+
+### The MIT License
+
+https://github.com/nlohmann/json/blob/develop/LICENSE.MIT
+
+Copyright (c) 2013-2026 Niels Lohmann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
+## 4. libusb
 - Website: https://github.com/libusb/libusb
 - License: GNU Lesser General Public License, Version 2.1 or later (LGPL-2.1-or-later).
-- No modifications were made to the libusb version. This application dynamically links against an unmodified build of libusb 0.5. Corresponding source code is available at
+- No modifications were made to the libusb version. This application dynamically links against an unmodified build of libusb 1.0.30. Corresponding source code is available at
   https://github.com/libusb/libusb/releases. Users may rebuild and replace the
   dynamically linked library using the build instructions in this repository.
 ```
@@ -492,7 +511,7 @@ DAMAGES.
 ```
 ---
 
-## 4. libjpeg-turbo
+## 5. libjpeg-turbo
 - Website: https://github.com/libjpeg-turbo/libjpeg-turbo
 - License: Independent JPEG Group (IJG) License, Modified (3-clause) BSD License,
   and zlib License.

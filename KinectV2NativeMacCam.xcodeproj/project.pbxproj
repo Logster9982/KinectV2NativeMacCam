@@ -20,6 +20,9 @@
 		A67C4D4730DC728200B6BC75 /* libturbojpeg.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = A67C4D4430DC728200B6BC75 /* libturbojpeg.0.dylib */; };
 		A67C4D4830DC728200B6BC75 /* libturbojpeg.0.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = A67C4D4430DC728200B6BC75 /* libturbojpeg.0.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		A67C4D5730DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = A67C4D4D30DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A6D200AE30DE38C400B24A11 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A6D200AC30DE38C400B24A11 /* THIRD_PARTY_NOTICES.md */; };
+		A6D200AF30DE38C400B24A11 /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = A6D200AA30DE38C400B24A11 /* NOTICE */; };
+		A6D200B130DE399400B24A11 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = A6D200B030DE399400B24A11 /* LICENSE */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -80,6 +83,9 @@
 		A67C4D4330DC728200B6BC75 /* libusb-1.0.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libusb-1.0.0.dylib"; path = "ThirdParty/lib/libusb-1.0.0.dylib"; sourceTree = "<group>"; };
 		A67C4D4430DC728200B6BC75 /* libturbojpeg.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libturbojpeg.0.dylib; path = ThirdParty/lib/libturbojpeg.0.dylib; sourceTree = "<group>"; };
 		A67C4D4D30DCBB7D00B6BC75 /* L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = L998.KinectV2NativeMacCam.KinectV2CamExtension.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6D200AA30DE38C400B24A11 /* NOTICE */ = {isa = PBXFileReference; lastKnownFileType = text; path = NOTICE; sourceTree = "<group>"; };
+		A6D200AC30DE38C400B24A11 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		A6D200B030DE399400B24A11 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -152,6 +158,9 @@
 				A67C4D4E30DCBB7D00B6BC75 /* KinectV2CamExtension */,
 				A67C4D1A30DC61F200B6BC75 /* Frameworks */,
 				A67C4D0D30DC619000B6BC75 /* Products */,
+				A6D200AA30DE38C400B24A11 /* NOTICE */,
+				A6D200AC30DE38C400B24A11 /* THIRD_PARTY_NOTICES.md */,
+				A6D200B030DE399400B24A11 /* LICENSE */,
 			);
 			sourceTree = "<group>";
 		};
@@ -275,6 +284,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A6D200AE30DE38C400B24A11 /* THIRD_PARTY_NOTICES.md in Resources */,
+				A6D200AF30DE38C400B24A11 /* NOTICE in Resources */,
+				A6D200B130DE399400B24A11 /* LICENSE in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

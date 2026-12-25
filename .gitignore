@@ -9,6 +9,7 @@ xcuserdata/
 *.mode1v3
 *.mode2v3
 *.perspectivev3
+ci_scripts/make_dmg.sh
 
 # These must be built locally due to licensing and distribution reasons
 ThirdParty/

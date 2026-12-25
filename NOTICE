@@ -1,0 +1,30 @@
+KinectV2NativeMacCam
+
+This product includes or dynamically links the following third-party
+open-source software:
+
+------------------------------------------------------------------------
+libfreenect2
+https://github.com/OpenKinect/libfreenect2
+Licensed under the Apache License, Version 2.0 (or GPLv2).
+This project uses libfreenect2 under the Apache License, Version 2.0.
+
+------------------------------------------------------------------------
+libfreenect2-metal
+https://github.com/hbmartin/libfreenect2-metal
+Licensed under the Apache License, Version 2.0.
+
+------------------------------------------------------------------------
+libusb (v1.0.30)
+https://github.com/libusb/libusb
+Dynamically linked under the GNU Lesser General Public License v2.1 or
+later (LGPL-2.1-or-later). Unmodified source code is available from the
+official libusb repository and release archives.
+
+------------------------------------------------------------------------
+libjpeg-turbo (v3.2.2)
+https://github.com/libjpeg-turbo/libjpeg-turbo
+Licensed under the IJG (Independent JPEG Group) License, Modified
+(3-clause) BSD License, and zlib License.
+
+This software is based in part on the work of the Independent JPEG Group.

@@ -8,19 +8,23 @@
 #import "KinectBridge.h"
 
 #include <atomic>
+#include <chrono>
 #include <cstring>
+#include <memory>
+#include <mutex>
 #include <thread>
 #include <libfreenect2/libfreenect2.hpp>
 #include <libfreenect2/frame_listener_impl.h>
 #include <libfreenect2/packet_pipeline.h>
 
 @implementation KinectBridge {
-    libfreenect2::Freenect2 _freenect2;
+    std::unique_ptr<libfreenect2::Freenect2> _freenect2;
     libfreenect2::Freenect2Device *_device;
     libfreenect2::SyncMultiFrameListener *_listener;
     CVPixelBufferPoolRef _pixelBufferPool;
     std::thread _captureThread;
     std::atomic<bool> _running;
+    std::mutex _lifecycleMutex;
 }
 
 - (instancetype)init {
@@ -52,7 +56,7 @@
         (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA),
         (id)kCVPixelBufferWidthKey: @(width),
         (id)kCVPixelBufferHeightKey: @(height),
-        // Required later for zero-copy IPC into a sandboxed CMIOExtension
+        // Required for zero-copy IPC into a sandboxed CMIOExtension
         (id)kCVPixelBufferIOSurfacePropertiesKey: @{},
         (id)kCVPixelBufferMetalCompatibilityKey: @YES
     };
@@ -67,34 +71,72 @@
 }
 
 - (BOOL)startWithError:(NSError **)error {
+    std::lock_guard<std::mutex> lock(_lifecycleMutex);
+
     if (_running.load()) return YES;
 
-    if (_freenect2.enumerateDevices() == 0) {
-        if (error) {
-            *error = [NSError errorWithDomain:@"KinectBridge"
-                                         code:1
-                                     userInfo:@{NSLocalizedDescriptionKey: @"No Kinect v2 found. Check USB 3.0 and AC power."}];
+    // Ensure no stale handles survive from a previous partial start
+    [self cleanupDevice];
+
+    const int maxAttempts = 3;
+    bool sawDevice = false;
+
+    for (int attempt = 1; attempt <= maxAttempts; ++attempt) {
+        auto freenect2 = std::make_unique<libfreenect2::Freenect2>();
+
+        if (freenect2->enumerateDevices() == 0) {
+            freenect2.reset();
+            if (attempt < maxAttempts) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(300));
+                continue;
+            }
+            break;
         }
-        return NO;
-    }
 
-    std::string serial = _freenect2.getDefaultDeviceSerialNumber();
-    libfreenect2::PacketPipeline *pipeline = nullptr;
+        sawDevice = true;
+        std::string serial = freenect2->getDefaultDeviceSerialNumber();
 
+        // Let macOS IOKit finish releasing the temporary handle used during enumeration
+        std::this_thread::sleep_for(std::chrono::milliseconds(150));
+
+        libfreenect2::PacketPipeline *pipeline = nullptr;
 #ifdef LIBFREENECT2_WITH_METAL_SUPPORT
-    pipeline = new libfreenect2::MetalPacketPipeline();
+        pipeline = new libfreenect2::MetalPacketPipeline();
 #else
-    NSLog(@"Warning: libfreenect2 built without Metal support; falling back to CPU pipeline.");
-    pipeline = new libfreenect2::CpuPacketPipeline();
+        NSLog(@"Warning: libfreenect2 built without Metal support; falling back to CPU pipeline.");
+        pipeline = new libfreenect2::CpuPacketPipeline();
 #endif
 
-    // openDevice takes ownership of `pipeline`
-    _device = _freenect2.openDevice(serial, pipeline);
+        // openDevice takes ownership of `pipeline` (including deleting it on failure)
+        libfreenect2::Freenect2Device *openedDevice = freenect2->openDevice(serial, pipeline);
+        if (openedDevice != nullptr) {
+            _freenect2 = std::move(freenect2);
+            _device = openedDevice;
+            break;
+        }
+
+        NSLog(@"[KinectBridge] openDevice attempt %d/%d failed; resetting USB context and retrying...",
+              attempt, maxAttempts);
+
+        // Destroy the failed libusb context before sleeping so Darwin releases device state cleanly
+        freenect2.reset();
+
+        if (attempt < maxAttempts) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(400));
+        }
+    }
+
     if (!_device) {
         if (error) {
-            *error = [NSError errorWithDomain:@"KinectBridge"
-                                         code:2
-                                     userInfo:@{NSLocalizedDescriptionKey: @"Failed to open Kinect v2 USB interface."}];
+            if (!sawDevice) {
+                *error = [NSError errorWithDomain:@"KinectBridge"
+                                             code:1
+                                         userInfo:@{NSLocalizedDescriptionKey: @"No Kinect v2 found. Check USB 3.0 and AC power."}];
+            } else {
+                *error = [NSError errorWithDomain:@"KinectBridge"
+                                             code:2
+                                         userInfo:@{NSLocalizedDescriptionKey: @"Failed to open Kinect v2 USB interface after 3 attempts."}];
+            }
         }
         return NO;
     }
@@ -133,16 +175,13 @@
 }
 
 - (void)captureLoop {
-    libfreenect2::FrameMap frames;
-
     while (_running.load()) {
         libfreenect2::FrameMap frames;
-            // Use a 100 ms timeout instead of the default 10,000 ms
-            if (!_listener->waitForNewFrame(frames, 100)) {
-                continue;
-            }
+        // Use a 100 ms timeout instead of the default 10,000 ms
+        if (!_listener->waitForNewFrame(frames, 100)) {
+            continue;
+        }
         if (_running.load()) {
-            
             @autoreleasepool {
                 libfreenect2::Frame *rgb = frames[libfreenect2::Frame::Color];
                 if (rgb && rgb->data && self.onColorFrame) {
@@ -198,6 +237,8 @@
 }
 
 - (void)stop {
+    std::lock_guard<std::mutex> lock(_lifecycleMutex);
+
     // 1. Signal the capture loop first while frames are still arriving
     _running.store(false);
 
@@ -206,32 +247,24 @@
         _captureThread.join();
     }
 
-    // 3. Now tear down libfreenect2 / libusb cleanly
+    // 3. Tear down libfreenect2 / libusb cleanly
+    [self cleanupDevice];
+}
+
+// Caller must hold _lifecycleMutex
+- (void)cleanupDevice {
     if (_device != nullptr) {
         _device->stop();
         _device->close();
         delete _device;
         _device = nullptr;
     }
-
     if (_listener != nullptr) {
         delete _listener;
         _listener = nullptr;
     }
-}
-
-
-- (void)cleanupDevice {
-    if (_device) {
-        _device->stop();
-        _device->close();
-        delete _device;
-        _device = nullptr;
-    }
-    if (_listener) {
-        delete _listener;
-        _listener = nullptr;
-    }
+    // Always destroy Freenect2 (libusb_context) AFTER deleting _device
+    _freenect2.reset();
 }
 
 @end
