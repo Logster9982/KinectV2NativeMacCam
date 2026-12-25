@@ -112,6 +112,6 @@ KinectV2NativeMacCam uses the following open-source libraries:
 - **[libusb](https://github.com/libusb/libusb)** — Dynamically linked under the GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later). Unmodified source code is available from the [libusb repository](https://github.com/libusb/libusb).
 - **[libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo)** — Licensed under the IJG License, Modified (3-clause) BSD License, and zlib License. **This software is based in part on the work of the Independent JPEG Group.**
 
-Full copyright notices and license texts for bundled binary distributions are included in [`THIRD PARTY NOTICES.md`](THIRD_PARTY_NOTICES.md), short notices in [`NOTICE`]. Libraries were dynamically linked for this project and can be replaced.
+Full copyright notices and license texts for bundled binary distributions are included in [`THIRD PARTY NOTICES.md`](THIRD_PARTY_NOTICES.md), short notices in [`NOTICE`](NOTICE). Libraries were dynamically linked for this project and can be replaced.
 
 
