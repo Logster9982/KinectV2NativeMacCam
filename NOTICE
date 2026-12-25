@@ -15,6 +15,11 @@ https://github.com/hbmartin/libfreenect2-metal
 Licensed under the Apache License, Version 2.0.
 
 ------------------------------------------------------------------------
+json
+https://github.com/nlohmann/json
+Licensed under the MIT License
+
+------------------------------------------------------------------------
 libusb (v1.0.30)
 https://github.com/libusb/libusb
 Dynamically linked under the GNU Lesser General Public License v2.1 or
@@ -28,8 +33,3 @@ Licensed under the IJG (Independent JPEG Group) License, Modified
 (3-clause) BSD License, and zlib License.
 
 This software is based in part on the work of the Independent JPEG Group.
-
-------------------------------------------------------------------------
-json
-https://github.com/nlohmann/json
-Licensed under the MIT License
