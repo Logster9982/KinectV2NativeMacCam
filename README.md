@@ -2,8 +2,6 @@
 
 This repository adds your Kinect V2 to your Apple Silicon/Intel (arm/x86) Mac computers using Apple's native camera API with a CMIOExtension. It leverages libfreenect2-metal to wrap the RGBX frames from the camera into a CVPixelBuffer container. The program leverages Metal and the VideoToolBox to run as efficiently as possible on new macOS systems
 
-### Diagram
-=======
 **How Its Made:**
 ```
 [Kinect v2]
