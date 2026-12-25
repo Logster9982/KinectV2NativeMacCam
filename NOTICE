@@ -28,3 +28,8 @@ Licensed under the IJG (Independent JPEG Group) License, Modified
 (3-clause) BSD License, and zlib License.
 
 This software is based in part on the work of the Independent JPEG Group.
+
+------------------------------------------------------------------------
+json
+https://github.com/nlohmann/json
+Licensed under the MIT License
