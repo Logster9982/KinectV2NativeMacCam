@@ -92,9 +92,11 @@ It *could*, but not with the way I wrote this. It leverages LibUSB and libfreene
 Building the application (not running) requires Xcode 26 on MacOS 15.6+
 
 1. Clone the git repo
-2. Run the scripts/setup_deps.sh script to detect your system architecture and download the required 3rd party dependencies
+2. Run the ci_scripts/ci_post_clone.sh script to detect your system architecture and download the required 3rd party dependencies
 3. Open the Xcode project file
 4. Command-R (Build the File)
+
+(The `ci_post_clone.sh` script compiles both x86/arm versions with the exact versions used directly from the source for compatibility. To compile with existing home-brew taps for your arch only, use `single_arch.sh` which shrinks build from 10 seconds to 2 and makes the file size 6MB to 2MB)
 
 # Licensing
 

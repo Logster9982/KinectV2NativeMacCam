@@ -25,7 +25,7 @@ struct KinectV2NativeMacCamApp: App {
         MenuBarExtra {
             MenuBarContent(controller: controller)
         } label: {
-            Image(systemName: controller.isRunning ? "video.fill" : "video.slash")
+            Image("MenuBarIcon")
         }
 
         Window("Kinect v2 Preview", id: "preview") {

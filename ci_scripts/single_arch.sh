@@ -5,6 +5,8 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK_DIR="$(mktemp -d /tmp/freenect2-build.XXXXXX)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
+Echo "This downloader only uses 
+
 echo "Running Arm/X86 downloader for dependencies"
 echo ""
 
@@ -25,7 +27,8 @@ cmake -S "$WORK_DIR/src" -B "$WORK_DIR/build" -G Ninja \
   -DCMAKE_INSTALL_PREFIX="$WORK_DIR/install" \
   -DENABLE_METAL=ON \
   -DENABLE_OPENGL=OFF \
-  -DENABLE_OPENCL=OFF
+  -DENABLE_OPENCL=OFF \
+  -DENABLE_VIDEOTOOLBOX=OFF
 
 cmake --build "$WORK_DIR/build"
 cmake --install "$WORK_DIR/build"
